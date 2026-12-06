@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SakuKu - Catatan Keuangan Siswa</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header & Status Koneksi -->
+    <header class="app-header">
+      <div>
+        <h1>SakuKu</h1>
+        <p class="subtitle">Kelola uang harian & bulanan</p>
+      </div>
+      <span id="connection-status" class="badge online">Online</span>
+    </header>
+
+    <!-- Filter Bulan -->
+    <section class="filter-bar">
+      <label for="month-filter">Periode Bulan:</label>
+      <input type="month" id="month-filter" />
+    </section>
+
+    <!-- Ringkasan Saldo -->
+    <section class="summary-grid">
+      <div class="card total">
+        <span>Sisa Saldo (Bulan Ini)</span>
+        <h2 id="net-balance">Rp 0</h2>
+      </div>
+      <div class="card income">
+        <span>Pemasukan</span>
+        <h3 id="total-income">Rp 0</h3>
+      </div>
+      <div class="card expense">
+        <span>Pengeluaran</span>
+        <h3 id="total-expense">Rp 0</h3>
+      </div>
+    </section>
+
+    <!-- Form Tambah Transaksi -->
+    <section class="form-section">
+      <h3>Catat Transaksi Baru</h3>
+      <form id="transaction-form">
+        <div class="form-row">
+          <select id="type" required>
+            <option value="expense">Pengeluaran (-)</option>
+            <option value="income">Pemasukan (+)</option>
+          </select>
+          <input type="date" id="date" required />
+        </div>
+
+        <div class="form-row">
+          <input type="number" id="amount" placeholder="Nominal (Rp)" min="100" required />
+          <select id="category" required>
+            <option value="Jajan & Makan">Jajan & Makan</option>
+            <option value="Uang Saku">Uang Saku</option>
+            <option value="Transportasi">Transportasi</option>
+            <option value="Kuota & Tugas">Kuota & Tugas</option>
+            <option value="Tabungan">Tabungan</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <input type="text" id="note" placeholder="Catatan singkat (misal: Beli es teh)" required />
+        <button type="submit" class="btn-primary">Simpan Transaksi</button>
+      </form>
+    </section>
+
+    <!-- Daftar Riwayat Transaksi -->
+    <section class="history-section">
+      <div class="history-header">
+        <h3>Riwayat Transaksi</h3>
+        <div class="backup-actions">
+          <button id="export-btn" class="btn-small" title="Unduh cadangan data">Backup</button>
+          <label for="import-file" class="btn-small" title="Pulihkan data">Restore</label>
+          <input type="file" id="import-file" accept=".json" hidden />
+        </div>
+      </div>
+      <ul id="transaction-list" class="transaction-list"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
